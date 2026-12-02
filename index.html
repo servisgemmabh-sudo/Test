@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f294a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GEMMA Nalog" />
+  <title>GEMMA BH - Digitalni Radni Nalog</title>
+  <style>
+    :root {
+      --navy-dark: #091a32;
+      --navy-primary: #0f294a;
+      --navy-mid: #1b3b6f;
+      --navy-light: #e8eef7;
+      --navy-border: #b8c7dc;
+      --bg-app: #f0f4f8;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    /* LOGIN SCREEN */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy-primary) 55%, var(--navy-mid) 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 22px;
+      border-bottom: 2px solid var(--navy-light);
+      padding-bottom: 16px;
+    }
+
+    .login-brand h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--navy-primary);
+    }
+
+    .login-brand h1 sup {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy-mid);
+    }
+
+    .login-brand p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-primary);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--navy-border);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--navy-primary);
+      box-shadow: 0 0 0 3px rgba(15, 41, 74, 0.15);
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .remember-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--navy-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--navy-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-mid);
+    }
+
+    .btn-secondary {
+      background: var(--navy-light);
+      color: var(--navy-primary);
+      border: 1px solid var(--navy-border);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-success {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .login-error {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .login-hint {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-app);
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy-primary);
+      color: #ffffff;
+      padding: 10px 14px;
+      box-shadow: 0 2px 10px rgba(9, 26, 50, 0.25);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topbar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-title span.logo-badge {
+      background: #ffffff;
+      color: var(--navy-primary);
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .topbar-title span.sub {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .topbar-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .topbar-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 960px;
+      margin: 14px auto 90px;
+      padding: 0 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--navy-border);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.05);
+    }
+
+    .section-header {
+      background: var(--navy-primary);
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: -4px -4px 14px -4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .company-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--navy-primary);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .company-logo-box {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--navy-primary);
+      letter-spacing: 1px;
+    }
+
+    .company-logo-box sup {
+      font-size: 13px;
+      color: var(--navy-mid);
+    }
+
+    .company-info {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      text-align: right;
+    }
+
+    @media (max-width: 600px) {
+      .company-info {
+        text-align: left;
+      }
+    }
+
+    /* CHECKBOX / RADIO CHIPS */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .chip-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1.5px solid var(--navy-border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .chip-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--navy-primary);
+      margin: 0;
+    }
+
+    .chip-label.checked {
+      background: var(--navy-primary);
+      border-color: var(--navy-primary);
+      color: #ffffff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-with-btn {
+      display: flex;
+      gap: 6px;
+    }
+
+    .input-with-btn input {
+      flex: 1;
+    }
+
+    .yes-no-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .yes-no-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1.5px solid var(--navy-border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 14px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--navy-primary);
+    }
+
+    .yes-no-btn.active-da {
+      background: var(--navy-primary);
+      color: #ffffff;
+      border-color: var(--navy-primary);
+    }
+
+    .yes-no-btn.active-ne {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    /* PARTS LIST (MOBILE CARDS + DESKTOP TABLE) */
+    .part-card {
+      border: 1.5px solid var(--navy-border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+
+    .part-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy-primary);
+    }
+
+    .part-row-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 0.7fr 0.7fr 1fr 1fr;
+      gap: 8px;
+      align-items: end;
+    }
+
+    @media (max-width: 720px) {
+      .part-row-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .part-row-grid .span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .mini-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    /* SERVICES & TOTALS */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .service-box {
+      border: 1.5px solid var(--navy-border);
+      border-radius: 8px;
+      padding: 10px;
+      background: #f8fafc;
+    }
+
+    .service-box-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy-primary);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .service-box-head input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--navy-primary);
+    }
+
+    .totals-panel {
+      background: var(--navy-primary);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .totals-mode {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 13px;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .total-line.grand {
+      font-size: 20px;
+      font-weight: 900;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      padding-top: 8px;
+      margin-top: 6px;
+      margin-bottom: 0;
+    }
+
+    /* SIGNATURE PAD */
+    .sig-box {
+      border: 1.5px solid var(--navy-border);
+      border-radius: 8px;
+      padding: 10px;
+      background: #ffffff;
+    }
+
+    .sig-canvas-wrap {
+      border: 1.5px dashed var(--navy-mid);
+      border-radius: 6px;
+      background: #fcfdff;
+      position: relative;
+      height: 130px;
+      touch-action: none;
+      margin: 8px 0;
+    }
+
+    .sig-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .sig-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+    }
+
+    /* BOTTOM STICKY BAR */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 2px solid var(--navy-primary);
+      padding: 10px 12px;
+      z-index: 35;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .bottom-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 26, 50, 0.78);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--navy-light);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      color: var(--navy-primary);
+      font-size: 17px;
+    }
+
+    /* FULLSCREEN SIGNATURE MODAL */
+    .fs-sig-modal {
+      width: 100%;
+      max-width: 820px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fs-canvas-wrap {
+      height: 55vh;
+      min-height: 240px;
+      border: 2px solid var(--navy-primary);
+      border-radius: 8px;
+      background: #ffffff;
+      touch-action: none;
+    }
+
+    .fs-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .archive-item {
+      border: 1.5px solid var(--navy-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy-dark);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: none;
+    }
+
+    /* =========================================================
+       PRINT / A4 PDF LAYOUT (MATCHING PAPER FORM)
+    ========================================================= */
+    #printSheet {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0;
+        padding: 0;
+      }
+      #loginScreen, #appScreen, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      #printSheet {
+        display: block !important;
+        width: 100%;
+        color: #000000;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10pt;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 8mm 10mm;
+      }
+    }
+
+    .p-wrap {
+      border: 1.5px solid #000;
+      width: 100%;
+    }
+    .p-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .p-table td, .p-table th {
+      border: 1px solid #000;
+      padding: 3px 5px;
+      vertical-align: middle;
+      font-size: 9pt;
+    }
+    .p-box {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border: 1px solid #000;
+      text-align: center;
+      line-height: 10px;
+      font-size: 9pt;
+      font-weight: bold;
+      vertical-align: middle;
+    }
+    .p-bold { font-weight: bold; }
+    .p-right { text-align: right; }
+    .p-center { text-align: center; }
+    .p-sig-img {
+      max-height: 46px;
+      max-width: 190px;
+      display: block;
+      margin: 2px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <h1>GEMMA<sup>BH</sup></h1>
+        <p>Servisni centar • Digitalni Radni Nalog</p>
+      </div>
+      <div id="loginError" class="login-error">Pogrešno korisničko ime ili lozinka.</div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUser">Korisničko ime</label>
+          <input type="text" id="loginUser" autocomplete="username" placeholder="Unesite korisničko ime" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Lozinka / PIN</label>
+          <input type="password" id="loginPass" autocomplete="current-password" placeholder="Unesite lozinku" required />
+        </div>
+        <label class="remember-row">
+          <input type="checkbox" id="rememberLogin" checked />
+          <span>Zapamti prijavu na ovom uređaju</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Prijavi se u aplikaciju</button>
+      </form>
+      <div class="login-hint">
+        Početni pristup: korisnik <strong>servis</strong> • lozinka <strong>1234</strong><br/>
+        (Pristupne podatke možete promijeniti nakon ulaska)
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APPLICATION ================= -->
+  <div id="appScreen" style="display:none;">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-title">
+          <span class="logo-badge">GEMMA BH</span>
+          <span class="sub">Radni nalog</span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="topbar-btn" onclick="newOrderConfirm()">+ Novi</button>
+          <button type="button" class="topbar-btn" onclick="openArchiveModal()">Arhiva (<span id="archiveCount">0</span>)</button>
+          <button type="button" class="topbar-btn" onclick="downloadStandaloneApp()">Preuzmi App</button>
+          <button type="button" class="topbar-btn" onclick="openSettingsModal()">Pristup</button>
+          <button type="button" class="topbar-btn" onclick="logoutApp()">Odjava</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- COMPANY & DOC TYPE -->
+      <div class="card">
+        <div class="company-banner">
+          <div class="company-logo-box">GEMMA<sup>BH</sup></div>
+          <div class="company-info">
+            <strong>Gemma BH d.o.o.</strong><br/>
+            Džemala Bijedića 25c, BiH - 71000 Sarajevo<br/>
+            E-mail: support@gemma.ba • Tel: 00387 33 407 935, 00387 33 407 936<br/>
+            Ž.R.: 154-923-20024808-53, Intesa Sanpaolo Banka • ID: 4201580930000, PDV: 201580930000
+          </div>
+        </div>
+
+        <div class="section-header">1. Vrsta dokumenta i brend uređaja</div>
+        <div class="form-group">
+          <label>Vrsta dokumenta</label>
+          <div class="chip-grid" id="docTypeGrid">
+            <label class="chip-label checked"><input type="radio" name="docType" value="Radni Nalog" checked onchange="syncChips()" /> Radni Nalog</label>
+            <label class="chip-label"><input type="radio" name="docType" value="Račun" onchange="syncChips()" /> Račun</label>
+            <label class="chip-label"><input type="radio" name="docType" value="Ponuda" onchange="syncChips()" /> Ponuda</label>
+            <label class="chip-label"><input type="radio" name="docType" value="Potvrda Primitka" onchange="syncChips()" /> Potvrda Primitka</label>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Brend uređaja (možete označiti jedan ili više)</label>
+          <div class="chip-grid" id="brandGrid">
+            <label class="chip-label"><input type="checkbox" name="brand" value="FABER" onchange="syncChips()" /> FABER</label>
+            <label class="chip-label"><input type="checkbox" name="brand" value="Midea" onchange="syncChips()" /> Midea</label>
+            <label class="chip-label"><input type="checkbox" name="brand" value="Manitowoc" onchange="syncChips()" /> Manitowoc</label>
+            <label class="chip-label"><input type="checkbox" name="brand" value="Fim" onchange="syncChips()" /> Fim</label>
+            <label class="chip-label"><input type="checkbox" name="brand" value="Master Kitchen" onchange="syncChips()" /> Master Kitchen</label>
+            <label class="chip-label"><input type="checkbox" name="brand" value="FRANKE Kitchen Systems" onchange="syncChips()" /> FRANKE Kitchen Systems</label>
+            <label class="chip-label"><input type="checkbox" name="brand" value="smeg" onchange="syncChips()" /> smeg</label>
+            <label class="chip-label"><input type="checkbox" name="brand" value="FRANKE Coffee Systems" onchange="syncChips()" /> FRANKE Coffee Systems</label>
+            <label class="chip-label"><input type="checkbox" name="brand" value="KWC" onchange="syncChips()" /> KWC</label>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <span class="mini-label">Ostalo 1 (upis brenda po potrebi)</span>
+              <input type="text" id="brandOther1" placeholder="Npr. Bosch, Miele..." />
+            </div>
+            <div>
+              <span class="mini-label">Ostalo 2 (dodatni brend)</span>
+              <input type="text" id="brandOther2" placeholder="Dodatni brend..." />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER & TIME DETAILS -->
+      <div class="card">
+        <div class="section-header">2. Broj naloga i vrijeme intervencije</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="orderNumber">Broj naloga (Br.)</label>
+            <input type="text" id="orderNumber" placeholder="npr. 142/2026" />
+          </div>
+          <div class="form-group">
+            <label for="orderDate">Datum</label>
+            <input type="date" id="orderDate" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="reportDateTime">Datum i vrijeme prijave kvara</label>
+            <input type="datetime-local" id="reportDateTime" />
+          </div>
+          <div class="form-group">
+            <label for="startTime">Početak rada (h)</label>
+            <div class="input-with-btn">
+              <input type="time" id="startTime" />
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setNowTime('startTime')">Sada</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="endTime">Završetak rada (h)</label>
+            <div class="input-with-btn">
+              <input type="time" id="endTime" />
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setNowTime('endTime')">Sada</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOMER & DEVICE -->
+      <div class="card">
+        <div class="section-header">3. Podaci o stranci i uređaju</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="customerName">Stranka / tvrtka</label>
+            <input type="text" id="customerName" placeholder="Ime i prezime ili naziv firme" />
+          </div>
+          <div class="form-group">
+            <label for="customerPhone">Telefon / mobitel</label>
+            <input type="tel" id="customerPhone" placeholder="061 / 000 - 000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="customerAddress">Adresa</label>
+          <input type="text" id="customerAddress" placeholder="Ulica, broj, grad" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="deviceModel">Vrsta i model uređaja</label>
+            <input type="text" id="deviceModel" placeholder="npr. Napa FABER Inca Smart..." />
+          </div>
+          <div class="form-group">
+            <label for="serialNumber">Serijski broj / šifra uređaja</label>
+            <input type="text" id="serialNumber" placeholder="S/N ili šifra" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Jamstvo</label>
+            <div class="yes-no-group">
+              <div class="yes-no-btn" id="warrantyDa" onclick="setYesNo('warranty', 'DA')">DA</div>
+              <div class="yes-no-btn" id="warrantyNe" onclick="setYesNo('warranty', 'NE')">NE</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="invoiceRef">Br. i datum računa</label>
+            <input type="text" id="invoiceRef" placeholder="npr. RN-45 / 12.05.2026." />
+          </div>
+          <div class="form-group">
+            <label for="pointOfSale">Prodajno mjesto</label>
+            <input type="text" id="pointOfSale" placeholder="Naziv trgovine" />
+          </div>
+        </div>
+      </div>
+
+      <!-- FAULT & WORK PERFORMED -->
+      <div class="card">
+        <div class="section-header">4. Opis kvara i izvršeni radovi</div>
+        <div class="form-group">
+          <label for="faultDesc">Opis kvara</label>
+          <textarea id="faultDesc" rows="3" placeholder="Unesite prijavljeni kvar..."></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="workDone">Izvršeni radovi</label>
+          <textarea id="workDone" rows="4" placeholder="Detaljan opis obavljenog servisa..."></textarea>
+        </div>
+      </div>
+
+      <!-- PARTS & MATERIALS -->
+      <div class="card">
+        <div class="section-header">
+          <span>5. Utrošeni dijelovi / materijal / sredstva</span>
+          <button type="button" class="btn btn-sm" style="background:#fff; color:var(--navy-primary);" onclick="addPartRow()">+ Dodaj stavku</button>
+        </div>
+        <div id="partsContainer"></div>
+        <button type="button" class="btn btn-secondary btn-block" onclick="addPartRow()">+ Dodaj novi dio / materijal</button>
+      </div>
+
+      <!-- SERVICES & CALCULATION -->
+      <div class="card">
+        <div class="section-header">6. Usluge i obračun (KM)</div>
+        <div class="service-grid">
+          <div class="service-box">
+            <label class="service-box-head">
+              <input type="checkbox" id="srvArrivalCheck" onchange="recalculate()" />
+              <span>Dolazak (KM)</span>
+            </label>
+            <input type="number" step="0.01" min="0" id="srvArrivalPrice" placeholder="0.00" oninput="autoCheck('srvArrivalCheck', this.value); recalculate();" />
+          </div>
+          <div class="service-box">
+            <label class="service-box-head">
+              <input type="checkbox" id="srvTransportCheck" onchange="recalculate()" />
+              <span>Prijevoz uređaja (KM)</span>
+            </label>
+            <input type="number" step="0.01" min="0" id="srvTransportPrice" placeholder="0.00" oninput="autoCheck('srvTransportCheck', this.value); recalculate();" />
+          </div>
+          <div class="service-box">
+            <label class="service-box-head">
+              <input type="checkbox" id="srvCustomerWorkCheck" onchange="recalculate()" />
+              <span>Rad kod stranke (KM)</span>
+            </label>
+            <input type="number" step="0.01" min="0" id="srvCustomerWorkPrice" placeholder="0.00" oninput="autoCheck('srvCustomerWorkCheck', this.value); recalculate();" />
+          </div>
+          <div class="service-box">
+            <label class="service-box-head">
+              <input type="checkbox" id="srvServiceWorkCheck" onchange="recalculate()" />
+              <span>Rad u servisu (Sat / KM)</span>
+            </label>
+            <div style="display:grid; grid-template-columns: 1fr 1.3fr; gap:6px;">
+              <input type="number" step="0.5" min="0" id="srvServiceHours" placeholder="Sati" oninput="autoCheck('srvServiceWorkCheck', this.value); recalculate();" />
+              <input type="number" step="0.01" min="0" id="srvServiceRate" placeholder="KM/sat" oninput="autoCheck('srvServiceWorkCheck', this.value); recalculate();" />
+            </div>
+          </div>
+        </div>
+
+        <div class="totals-panel">
+          <div class="totals-mode">
+            <span>Način obračuna cijena (PDV 17%):</span>
+            <select id="vatMode" onchange="recalculate()" style="width:auto; padding:5px 8px; font-size:13px; font-weight:700;">
+              <option value="included">Cijene su s uračunatim PDV-om</option>
+              <option value="excluded">Cijene su bez PDV-a (+17%)</option>
+            </select>
+          </div>
+          <div class="total-line">
+            <span>Ukupno (bez PDV-a):</span>
+            <strong id="dispNet">0.00 KM</strong>
+          </div>
+          <div class="total-line">
+            <span>PDV (17%):</span>
+            <strong id="dispVat">0.00 KM</strong>
+          </div>
+          <div class="total-line grand">
+            <span>UKUPNO:</span>
+            <span id="dispGross">0.00 KM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTES & SIGNATURES -->
+      <div class="card">
+        <div class="section-header">7. Napomena i potpisi na ekranu</div>
+        <div class="form-group">
+          <label for="notes">Napomena</label>
+          <textarea id="notes" rows="2" placeholder="Dodatne napomene..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Uređaj i prostor ostavljeni bez oštećenja</label>
+          <div class="yes-no-group" style="max-width:260px;">
+            <div class="yes-no-btn active-da" id="undamagedDa" onclick="setYesNo('undamaged', 'DA')">DA</div>
+            <div class="yes-no-btn" id="undamagedNe" onclick="setYesNo('undamaged', 'NE')">NE</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- TECHNICIAN SIGNATURE -->
+          <div class="sig-box">
+            <div class="form-group" style="margin-bottom:6px;">
+              <label for="techName">Ime i prezime servisera</label>
+              <input type="text" id="techName" placeholder="Ime servisera" />
+            </div>
+            <span class="mini-label">Potpis servisera (prstom ili olovkom):</span>
+            <div class="sig-canvas-wrap">
+              <canvas id="techSigCanvas"></canvas>
+            </div>
+            <div class="sig-actions">
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearCanvas('techSigCanvas')">Obriši</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openFullscreenSig('techSigCanvas', 'Potpis servisera')">Povećaj potpis</button>
+            </div>
+          </div>
+
+          <!-- CUSTOMER SIGNATURE -->
+          <div class="sig-box">
+            <div class="form-group" style="margin-bottom:6px;">
+              <label for="custSignName">Ime i prezime stranke</label>
+              <input type="text" id="custSignName" placeholder="Ime i prezime kupca" />
+            </div>
+            <span class="mini-label">Potpis stranke (kupac se potpisuje ovdje):</span>
+            <div class="sig-canvas-wrap">
+              <canvas id="custSigCanvas"></canvas>
+            </div>
+            <div class="sig-actions">
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearCanvas('custSigCanvas')">Obriši</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openFullscreenSig('custSigCanvas', 'Potpis stranke (kupca)')">Povećaj za kupca</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM ACTION BAR -->
+    <div class="bottom-bar">
+      <div class="bottom-bar-inner">
+        <button type="button" class="btn btn-secondary" onclick="saveCurrentOrder()">Spremi nalog</button>
+        <button type="button" class="btn btn-primary" onclick="printOrPdf()">Ispiši / PDF</button>
+        <button type="button" class="btn btn-success" onclick="downloadStandaloneApp()">Preuzmi za PC/Mob</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FULLSCREEN SIGNATURE MODAL ================= -->
+  <div id="fsSigModal" class="modal-backdrop">
+    <div class="fs-sig-modal">
+      <div class="modal-head" style="margin-bottom:4px;">
+        <h3 id="fsSigTitle">Potpis na ekranu</h3>
+        <button type="button" class="btn btn-danger btn-sm" onclick="clearFsCanvas()">Obriši</button>
+      </div>
+      <div class="fs-canvas-wrap">
+        <canvas id="fsCanvas"></canvas>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary" onclick="closeFsModal(false)">Odustani</button>
+        <button type="button" class="btn btn-primary" onclick="closeFsModal(true)">Potvrdi potpis</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ACCESS & DOWNLOAD SETTINGS MODAL ================= -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Pristupni podaci i instalacija</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('settingsModal')">Zatvori</button>
+      </div>
+
+      <form id="settingsForm">
+        <div class="form-group">
+          <label for="setUsername">Novo korisničko ime za ulaz</label>
+          <input type="text" id="setUsername" required />
+        </div>
+        <div class="form-group">
+          <label for="setPassword">Nova lozinka / PIN za ulaz</label>
+          <input type="text" id="setPassword" required />
+        </div>
+        <div class="form-group">
+          <label for="setDefaultTech">Zadano ime i prezime servisera (automatski se upisuje)</label>
+          <input type="text" id="setDefaultTech" placeholder="npr. Emir Hadžić" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Spremi pristupne podatke</button>
+      </form>
+
+      <hr style="border:none; border-top:1px solid var(--navy-border); margin:18px 0;" />
+
+      <div style="font-size:13px; color:var(--text-main);">
+        <strong style="color:var(--navy-primary);">Kako koristiti na računalu (Desktop) i mobitelu:</strong>
+        <ul style="padding-left:18px; margin:8px 0 12px;">
+          <li><strong>Računalo (Windows / Mac):</strong> Kliknite <em>Preuzmi App</em> da spremite <code>GEMMA_Radni_Nalog.html</code> na radnu površinu (Desktop). Dvoklikom se otvara u pregledniku i radi bez interneta.</li>
+          <li><strong>Mobitel (Android / iPhone):</strong> Otvorite aplikaciju u Chromeu ili Safariju te odaberite <em>Dodaj na početni zaslon</em> kako biste dobili ikonu aplikacije.</li>
+        </ul>
+        <button type="button" class="btn btn-success btn-block" onclick="downloadStandaloneApp()">Preuzmi samostalnu aplikaciju (.html)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ARCHIVE MODAL ================= -->
+  <div id="archiveModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Spremljeni radni nalozi</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('archiveModal')">Zatvori</button>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportArchiveJson()">Izvezi kopiju (JSON)</button>
+        <label class="btn btn-secondary btn-sm" style="margin:0;">
+          Uvezi kopiju
+          <input type="file" accept=".json" style="display:none;" onchange="importArchiveJson(event)" />
+        </label>
+      </div>
+      <div id="archiveList"></div>
+    </div>
+  </div>
+
+  <!-- ================= PRINTABLE A4 SHEET ================= -->
+  <div id="printSheet"></div>
+
+  <script>
+    /* ================= AUTH & STORAGE KEYS ================= */
+    const KEYS = {
+      CREDS: 'gemma_bh_creds_v1',
+      SESSION: 'gemma_bh_session_v1',
+      ARCHIVE: 'gemma_bh_archive_v1',
+      DEFAULT_TECH: 'gemma_bh_default_tech_v1',
+      COUNTER: 'gemma_bh_counter_v1'
+    };
+
+    let state = {
+      warranty: '',
+      undamaged: 'DA',
+      parts: []
+    };
+
+    function getCreds() {
+      try {
+        const raw = localStorage.getItem(KEYS.CREDS);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { user: 'servis', pass: '1234' };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    /* ================= LOGIN LOGIC ================= */
+    function checkAuth() {
+      const remembered = localStorage.getItem(KEYS.SESSION) === '1' || sessionStorage.getItem(KEYS.SESSION) === '1';
+      if (remembered) {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('appScreen').style.display = 'block';
+        initAppOnce();
+      } else {
+        document.getElementById('loginScreen').style.display = 'flex';
+        document.getElementById('appScreen').style.display = 'none';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value;
+      const creds = getCreds();
+      if (u === creds.user && p === creds.pass) {
+        document.getElementById('loginError').style.display = 'none';
+        if (document.getElementById('rememberLogin').checked) {
+          localStorage.setItem(KEYS.SESSION, '1');
+        } else {
+          sessionStorage.setItem(KEYS.SESSION, '1');
+        }
+        checkAuth();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    });
+
+    function logoutApp() {
+      localStorage.removeItem(KEYS.SESSION);
+      sessionStorage.removeItem(KEYS.SESSION);
+      document.getElementById('loginPass').value = '';
+      checkAuth();
+    }
+
+    /* ================= APP INITIALIZATION ================= */
+    let appInitialized = false;
+    function initAppOnce() {
+      if (appInitialized) return;
+      appInitialized = true;
+      setupCanvas('techSigCanvas');
+      setupCanvas('custSigCanvas');
+      setupCanvas('fsCanvas');
+      resetForm(false);
+      updateArchiveCount();
+    }
+
+    function resetForm(incrementNum) {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+
+      let cnt = parseInt(localStorage.getItem(KEYS.COUNTER) || '1', 10);
+      if (incrementNum) {
+        cnt += 1;
+        localStorage.setItem(KEYS.COUNTER, String(cnt));
+      }
+
+      document.querySelector('input[name="docType"][value="Radni Nalog"]').checked = true;
+      document.querySelectorAll('input[name="brand"]').forEach(cb => cb.checked = false);
+      document.getElementById('brandOther1').value = '';
+      document.getElementById('brandOther2').value = '';
+      syncChips();
+
+      document.getElementById('orderNumber').value = `${cnt}/${yyyy}`;
+      document.getElementById('orderDate').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('reportDateTime').value = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+      document.getElementById('startTime').value = `${hh}:${min}`;
+      document.getElementById('endTime').value = '';
+
+      document.getElementById('customerName').value = '';
+      document.getElementById('customerPhone').value = '';
+      document.getElementById('customerAddress').value = '';
+      document.getElementById('deviceModel').value = '';
+      document.getElementById('serialNumber').value = '';
+      document.getElementById('invoiceRef').value = '';
+      document.getElementById('pointOfSale').value = '';
+      document.getElementById('faultDesc').value = '';
+      document.getElementById('workDone').value = '';
+      document.getElementById('notes').value = '';
+
+      setYesNo('warranty', '');
+      setYesNo('undamaged', 'DA');
+
+      state.parts = [
+        { name: '', code: '', qty: 1, unit: 'kom', price: '' }
+      ];
+      renderParts();
+
+      ['srvArrivalCheck', 'srvTransportCheck', 'srvCustomerWorkCheck', 'srvServiceWorkCheck'].forEach(id => {
+        document.getElementById(id).checked = false;
+      });
+      ['srvArrivalPrice', 'srvTransportPrice', 'srvCustomerWorkPrice', 'srvServiceHours', 'srvServiceRate'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+
+      document.getElementById('techName').value = localStorage.getItem(KEYS.DEFAULT_TECH) || '';
+      document.getElementById('custSignName').value = '';
+
+      clearCanvas('techSigCanvas');
+      clearCanvas('custSigCanvas');
+      recalculate();
+    }
+
+    function newOrderConfirm() {
+      if (confirm('Želite li otvoriti novi prazan radni nalog? Trenutni nespremljeni podaci bit će očišćeni.')) {
+        resetForm(true);
+        showToast('Otvoren novi radni nalog');
+      }
+    }
+
+    function syncChips() {
+      document.querySelectorAll('.chip-label').forEach(lbl => {
+        const inp = lbl.querySelector('input');
+        lbl.classList.toggle('checked', inp && inp.checked);
+      });
+    }
+
+    function setNowTime(inputId) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById(inputId).value = `${hh}:${mm}`;
+    }
+
+    function setYesNo(group, val) {
+      state[group] = val;
+      if (group === 'warranty') {
+        document.getElementById('warrantyDa').className = 'yes-no-btn' + (val === 'DA' ? ' active-da' : '');
+        document.getElementById('warrantyNe').className = 'yes-no-btn' + (val === 'NE' ? ' active-ne' : '');
+      } else if (group === 'undamaged') {
+        document.getElementById('undamagedDa').className = 'yes-no-btn' + (val === 'DA' ? ' active-da' : '');
+        document.getElementById('undamagedNe').className = 'yes-no-btn' + (val === 'NE' ? ' active-ne' : '');
+      }
+    }
+
+    function autoCheck(checkId, val) {
+      if (parseFloat(val) > 0) {
+        document.getElementById(checkId).checked = true;
+      }
+    }
+
+    /* ================= PARTS TABLE ================= */
+    function addPartRow() {
+      state.parts.push({ name: '', code: '', qty: 1, unit: 'kom', price: '' });
+      renderParts();
+    }
+
+    function removePartRow(idx) {
+      state.parts.splice(idx, 1);
+      if (state.parts.length === 0) {
+        state.parts.push({ name: '', code: '', qty: 1, unit: 'kom', price: '' });
+      }
+      renderParts();
+      recalculate();
+    }
+
+    function updatePart(idx, field, val) {
+      state.parts[idx][field] = val;
+      const rowTotal = (parseFloat(state.parts[idx].qty) || 0) * (parseFloat(state.parts[idx].price) || 0);
+      const totalEl = document.getElementById(`partTotal_${idx}`);
+      if (totalEl) totalEl.value = rowTotal.toFixed(2);
+      recalculate();
+    }
+
+    function renderParts() {
+      const container = document.getElementById('partsContainer');
+      container.innerHTML = '';
+      state.parts.forEach((p, idx) => {
+        const lineSum = ((parseFloat(p.qty) || 0) * (parseFloat(p.price) || 0)).toFixed(2);
+        const div = document.createElement('div');
+        div.className = 'part-card';
+        div.innerHTML = `
+          <div class="part-card-top">
+            <span>Stavka #${idx + 1}</span>
+            <button type="button" class="btn btn-danger btn-sm" onclick="removePartRow(${idx})">Ukloni</button>
+          </div>
+          <div class="part-row-grid">
+            <div class="span-2">
+              <span class="mini-label">Naziv dijela / materijala</span>
+              <input type="text" value="${escapeHtml(p.name)}" placeholder="Naziv dijela..." oninput="updatePart(${idx}, 'name', this.value)" />
+            </div>
+            <div>
+              <span class="mini-label">Šifra / kat. br.</span>
+              <input type="text" value="${escapeHtml(p.code)}" placeholder="Šifra" oninput="updatePart(${idx}, 'code', this.value)" />
+            </div>
+            <div>
+              <span class="mini-label">Kol.</span>
+              <input type="number" step="0.01" min="0" value="${p.qty}" oninput="updatePart(${idx}, 'qty', this.value)" />
+            </div>
+            <div>
+              <span class="mini-label">Jed.</span>
+              <input type="text" value="${escapeHtml(p.unit)}" placeholder="kom" oninput="updatePart(${idx}, 'unit', this.value)" />
+            </div>
+            <div>
+              <span class="mini-label">Jed. cijena (KM)</span>
+              <input type="number" step="0.01" min="0" value="${p.price}" placeholder="0.00" oninput="updatePart(${idx}, 'price', this.value)" />
+            </div>
+            <div>
+              <span class="mini-label">Ukupno (KM)</span>
+              <input type="text" id="partTotal_${idx}" value="${lineSum}" readonly style="background:#e2e8f0; font-weight:700;" />
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ================= CALCULATIONS ================= */
+    function recalculate() {
+      let sum = 0;
+      state.parts.forEach(p => {
+        sum += (parseFloat(p.qty) || 0) * (parseFloat(p.price) || 0);
+      });
+
+      if (document.getElementById('srvArrivalCheck').checked) {
+        sum += parseFloat(document.getElementById('srvArrivalPrice').value) || 0;
+      }
+      if (document.getElementById('srvTransportCheck').checked) {
+        sum += parseFloat(document.getElementById('srvTransportPrice').value) || 0;
+      }
+      if (document.getElementById('srvCustomerWorkCheck').checked) {
+        sum += parseFloat(document.getElementById('srvCustomerWorkPrice').value) || 0;
+      }
+      if (document.getElementById('srvServiceWorkCheck').checked) {
+        const hrs = parseFloat(document.getElementById('srvServiceHours').value) || 0;
+        const rate = parseFloat(document.getElementById('srvServiceRate').value) || 0;
+        sum += hrs * rate;
+      }
+
+      const mode = document.getElementById('vatMode').value;
+      let net = 0, vat = 0, gross = 0;
+      if (mode === 'included') {
+        gross = sum;
+        net = gross / 1.17;
+        vat = gross - net;
+      } else {
+        net = sum;
+        vat = net * 0.17;
+        gross = net + vat;
+      }
+
+      document.getElementById('dispNet').textContent = net.toFixed(2) + ' KM';
+      document.getElementById('dispVat').textContent = vat.toFixed(2) + ' KM';
+      document.getElementById('dispGross').textContent = gross.toFixed(2) + ' KM';
+
+      return { net, vat, gross };
+    }
+
+    /* ================= SIGNATURE CANVAS ENGINE ================= */
+    const canvasInstances = {};
+    let activeFsTargetId = null;
+
+    function setupCanvas(id) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const temp = canvas.toDataURL();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#091a32';
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = temp;
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function start(e) {
+        e.preventDefault();
+        drawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function move(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function end() {
+        drawing = false;
+      }
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+
+      canvasInstances[id] = { canvas, ctx, resize };
+      setTimeout(resize, 60);
+    }
+
+    window.addEventListener('resize', () => {
+      Object.values(canvasInstances).forEach(inst => inst.resize());
+    });
+
+    function clearCanvas(id) {
+      const inst = canvasInstances[id];
+      if (!inst) return;
+      inst.ctx.save();
+      inst.ctx.setTransform(1, 0, 0, 1, 0, 0);
+      inst.ctx.clearRect(0, 0, inst.canvas.width, inst.canvas.height);
+      inst.ctx.restore();
+    }
+
+    function openFullscreenSig(targetId, title) {
+      activeFsTargetId = targetId;
+      document.getElementById('fsSigTitle').textContent = title;
+      document.getElementById('fsSigModal').classList.add('open');
+      setTimeout(() => {
+        canvasInstances['fsCanvas'].resize();
+        clearCanvas('fsCanvas');
+      }, 50);
+    }
+
+    function clearFsCanvas() {
+      clearCanvas('fsCanvas');
+    }
+
+    function closeFsModal(save) {
+      if (save && activeFsTargetId) {
+        const src = document.getElementById('fsCanvas');
+        const dstInst = canvasInstances[activeFsTargetId];
+        dstInst.resize();
+        clearCanvas(activeFsTargetId);
+        const rect = dstInst.canvas.parentElement.getBoundingClientRect();
+        dstInst.ctx.drawImage(src, 0, 0, rect.width, rect.height);
+      }
+      document.getElementById('fsSigModal').classList.remove('open');
+      activeFsTargetId = null;
+    }
+
+    function isCanvasBlank(id) {
+      const canvas = document.getElementById(id);
+      const blank = document.createElement('canvas');
+      blank.width = canvas.width;
+      blank.height = canvas.height;
+      return canvas.toDataURL() === blank.toDataURL();
+    }
+
+    /* ================= COLLECT & LOAD DATA ================= */
+    function collectOrderData() {
+      const docType = document.querySelector('input[name="docType"]:checked')?.value || 'Radni Nalog';
+      const brands = Array.from(document.querySelectorAll('input[name="brand"]:checked')).map(cb => cb.value);
+      const totals = recalculate();
+
+      return {
+        id: Date.now(),
+        savedAt: new Date().toLocaleString('hr-HR'),
+        docType,
+        brands,
+        brandOther1: document.getElementById('brandOther1').value.trim(),
+        brandOther2: document.getElementById('brandOther2').value.trim(),
+        orderNumber: document.getElementById('orderNumber').value.trim(),
+        orderDate: document.getElementById('orderDate').value,
+        reportDateTime: document.getElementById('reportDateTime').value,
+        startTime: document.getElementById('startTime').value,
+        endTime: document.getElementById('endTime').value,
+        customerName: document.getElementById('customerName').value.trim(),
+        customerPhone: document.getElementById('customerPhone').value.trim(),
+        customerAddress: document.getElementById('customerAddress').value.trim(),
+        deviceModel: document.getElementById('deviceModel').value.trim(),
+        serialNumber: document.getElementById('serialNumber').value.trim(),
+        warranty: state.warranty,
+        invoiceRef: document.getElementById('invoiceRef').value.trim(),
+        pointOfSale: document.getElementById('pointOfSale').value.trim(),
+        faultDesc: document.getElementById('faultDesc').value.trim(),
+        workDone: document.getElementById('workDone').value.trim(),
+        parts: JSON.parse(JSON.stringify(state.parts)),
+        services: {
+          arrivalCheck: document.getElementById('srvArrivalCheck').checked,
+          arrivalPrice: document.getElementById('srvArrivalPrice').value,
+          transportCheck: document.getElementById('srvTransportCheck').checked,
+          transportPrice: document.getElementById('srvTransportPrice').value,
+          customerWorkCheck: document.getElementById('srvCustomerWorkCheck').checked,
+          customerWorkPrice: document.getElementById('srvCustomerWorkPrice').value,
+          serviceWorkCheck: document.getElementById('srvServiceWorkCheck').checked,
+          serviceHours: document.getElementById('srvServiceHours').value,
+          serviceRate: document.getElementById('srvServiceRate').value
+        },
+        vatMode: document.getElementById('vatMode').value,
+        totals,
+        notes: document.getElementById('notes').value.trim(),
+        undamaged: state.undamaged,
+        techName: document.getElementById('techName').value.trim(),
+        custSignName: document.getElementById('custSignName').value.trim(),
+        techSig: isCanvasBlank('techSigCanvas') ? '' : document.getElementById('techSigCanvas').toDataURL(),
+        custSig: isCanvasBlank('custSigCanvas') ? '' : document.getElementById('custSigCanvas').toDataURL()
+      };
+    }
+
+    function applyOrderData(d) {
+      const docRadio = document.querySelector(`input[name="docType"][value="${d.docType}"]`);
+      if (docRadio) docRadio.checked = true;
+      document.querySelectorAll('input[name="brand"]').forEach(cb => {
+        cb.checked = (d.brands || []).includes(cb.value);
+      });
+      document.getElementById('brandOther1').value = d.brandOther1 || '';
+      document.getElementById('brandOther2').value = d.brandOther2 || '';
+      syncChips();
+
+      document.getElementById('orderNumber').value = d.orderNumber || '';
+      document.getElementById('orderDate').value = d.orderDate || '';
+      document.getElementById('reportDateTime').value = d.reportDateTime || '';
+      document.getElementById('startTime').value = d.startTime || '';
+      document.getElementById('endTime').value = d.endTime || '';
+      document.getElementById('customerName').value = d.customerName || '';
+      document.getElementById('customerPhone').value = d.customerPhone || '';
+      document.getElementById('customerAddress').value = d.customerAddress || '';
+      document.getElementById('deviceModel').value = d.deviceModel || '';
+      document.getElementById('serialNumber').value = d.serialNumber || '';
+      setYesNo('warranty', d.warranty || '');
+      document.getElementById('invoiceRef').value = d.invoiceRef || '';
+      document.getElementById('pointOfSale').value = d.pointOfSale || '';
+      document.getElementById('faultDesc').value = d.faultDesc || '';
+      document.getElementById('workDone').value = d.workDone || '';
+
+      state.parts = (d.parts && d.parts.length) ? d.parts : [{ name: '', code: '', qty: 1, unit: 'kom', price: '' }];
+      renderParts();
+
+      const s = d.services || {};
+      document.getElementById('srvArrivalCheck').checked = !!s.arrivalCheck;
+      document.getElementById('srvArrivalPrice').value = s.arrivalPrice || '';
+      document.getElementById('srvTransportCheck').checked = !!s.transportCheck;
+      document.getElementById('srvTransportPrice').value = s.transportPrice || '';
+      document.getElementById('srvCustomerWorkCheck').checked = !!s.customerWorkCheck;
+      document.getElementById('srvCustomerWorkPrice').value = s.customerWorkPrice || '';
+      document.getElementById('srvServiceWorkCheck').checked = !!s.serviceWorkCheck;
+      document.getElementById('srvServiceHours').value = s.serviceHours || '';
+      document.getElementById('srvServiceRate').value = s.serviceRate || '';
+
+      document.getElementById('vatMode').value = d.vatMode || 'included';
+      document.getElementById('notes').value = d.notes || '';
+      setYesNo('undamaged', d.undamaged || 'DA');
+      document.getElementById('techName').value = d.techName || '';
+      document.getElementById('custSignName').value = d.custSignName || '';
+
+      drawDataUrlToCanvas('techSigCanvas', d.techSig);
+      drawDataUrlToCanvas('custSigCanvas', d.custSig);
+      recalculate();
+    }
+
+    function drawDataUrlToCanvas(id, dataUrl) {
+      clearCanvas(id);
+      if (!dataUrl) return;
+      const inst = canvasInstances[id];
+      const rect = inst.canvas.parentElement.getBoundingClientRect();
+      const img = new Image();
+      img.onload = () => inst.ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      img.src = dataUrl;
+    }
+
+    /* ================= ARCHIVE MANAGEMENT ================= */
+    function getArchive() {
+      try {
+        return JSON.parse(localStorage.getItem(KEYS.ARCHIVE) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateArchiveCount() {
+      document.getElementById('archiveCount').textContent = getArchive().length;
+    }
+
+    function saveCurrentOrder() {
+      const data = collectOrderData();
+      const list = getArchive();
+      list.unshift(data);
+      localStorage.setItem(KEYS.ARCHIVE, JSON.stringify(list));
+      updateArchiveCount();
+      showToast('Radni nalog je spremljen u arhivu!');
+    }
+
+    function openArchiveModal() {
+      renderArchiveList();
+      document.getElementById('archiveModal').classList.add('open');
+    }
+
+    function renderArchiveList() {
+      const list = getArchive();
+      const box = document.getElementById('archiveList');
+      if (!list.length) {
+        box.innerHTML = '<p style="color:#64748b; text-align:center;">Nema spremljenih naloga u memoriji ovog uređaja.</p>';
+        return;
+      }
+      box.innerHTML = list.map((item, idx) => `
+        <div class="archive-item">
+          <div>
+            <strong>${escapeHtml(item.docType)} #${escapeHtml(item.orderNumber || '-')}</strong> • ${escapeHtml(item.customerName || 'Bez naziva stranke')}<br/>
+            <span style="font-size:12px; color:#475569;">${escapeHtml(item.deviceModel || '')} | Ukupno: <strong>${(item.totals?.gross || 0).toFixed(2)} KM</strong> | ${escapeHtml(item.savedAt)}</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="loadFromArchive(${idx})">Učitaj</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteFromArchive(${idx})">Obriši</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadFromArchive(idx) {
+      const list = getArchive();
+      if (!list[idx]) return;
+      applyOrderData(list[idx]);
+      closeModal('archiveModal');
+      showToast('Nalog učitan');
+    }
+
+    function deleteFromArchive(idx) {
+      if (!confirm('Trajno obrisati ovaj nalog iz arhive?')) return;
+      const list = getArchive();
+      list.splice(idx, 1);
+      localStorage.setItem(KEYS.ARCHIVE, JSON.stringify(list));
+      updateArchiveCount();
+      renderArchiveList();
+    }
+
+    function exportArchiveJson() {
+      const blob = new Blob([JSON.stringify(getArchive(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `GEMMA_Arhiva_Naloga_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importArchiveJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (Array.isArray(imported)) {
+            const current = getArchive();
+            localStorage.setItem(KEYS.ARCHIVE, JSON.stringify([...imported, ...current]));
+            updateArchiveCount();
+            renderArchiveList();
+            showToast('Arhiva uspješno uvezena!');
+          }
+        } catch (err) {
+          alert('Neispravna JSON datoteka.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ================= SETTINGS & STANDALONE DOWNLOAD ================= */
+    function openSettingsModal() {
+      const creds = getCreds();
+      document.getElementById('setUsername').value = creds.user;
+      document.getElementById('setPassword').value = creds.pass;
+      document.getElementById('setDefaultTech').value = localStorage.getItem(KEYS.DEFAULT_TECH) || '';
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('setUsername').value.trim();
+      const pass = document.getElementById('setPassword').value;
+      const defTech = document.getElementById('setDefaultTech').value.trim();
+      if (!user || !pass) return;
+      localStorage.setItem(KEYS.CREDS, JSON.stringify({ user, pass }));
+      localStorage.setItem(KEYS.DEFAULT_TECH, defTech);
+      if (defTech && !document.getElementById('techName').value) {
+        document.getElementById('techName').value = defTech;
+      }
+      closeModal('settingsModal');
+      showToast('Pristupni podaci su spremljeni!');
+    });
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function downloadStandaloneApp() {
+      const htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'GEMMA_Radni_Nalog.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Preuzimanje aplikacije GEMMA_Radni_Nalog.html pokrenuto!');
+    }
+
+    /* ================= A4 PRINT / PDF RENDERER ================= */
+    function chk(flag) {
+      return `<span class="p-box">${flag ? '✓' : '&nbsp;'}</span>`;
+    }
+
+    function formatDateHr(iso) {
+      if (!iso) return '';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}.${parts[1]}.${parts[0]}.`;
+    }
+
+    function formatDateTimeHr(isoDt) {
+      if (!isoDt) return '';
+      const [d, t] = isoDt.split('T');
+      return `${formatDateHr(d)} ${t || ''}`;
+    }
+
+    function printOrPdf() {
+      const d = collectOrderData();
+      const hasBrand = (b) => d.brands.includes(b);
+
+      let partsRowsHtml = '';
+      const minRows = 12;
+      const rowsToRender = Math.max(minRows, d.parts.length);
+      for (let i = 0; i < rowsToRender; i++) {
+        const p = d.parts[i];
+        if (p && (p.name || p.code || parseFloat(p.price) > 0)) {
+          const lineTotal = ((parseFloat(p.qty) || 0) * (parseFloat(p.price) || 0)).toFixed(2);
+          partsRowsHtml += `
+            <tr>
+              <td>${escapeHtml(p.name)}</td>
+              <td>${escapeHtml(p.code)}</td>
+              <td class="p-center">${escapeHtml(p.qty)}</td>
+              <td class="p-center">${escapeHtml(p.unit)}</td>
+              <td class="p-right">${(parseFloat(p.price) || 0).toFixed(2)} KM</td>
+              <td class="p-right">${lineTotal} KM</td>
+            </tr>`;
+        } else {
+          partsRowsHtml += `
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td class="p-right" style="color:#666;">KM</td>
+              <td class="p-right" style="color:#666;">KM</td>
+            </tr>`;
+        }
+      }
+
+      const srvHoursTxt = d.services.serviceHours ? `${d.services.serviceHours} h` : '';
+      const srvSum = (parseFloat(d.services.serviceHours) || 0) * (parseFloat(d.services.serviceRate) || 0);
+
+      document.getElementById('printSheet').innerHTML = `
+        <div class="p-wrap">
+          <table class="p-table">
+            <tr>
+              <td style="width:24%; vertical-align:top;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><span>Radni Nalog</span> ${chk(d.docType === 'Radni Nalog')}</div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><span>Račun</span> ${chk(d.docType === 'Račun')}</div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><span>Ponuda</span> ${chk(d.docType === 'Ponuda')}</div>
+                <div style="display:flex; justify-content:space-between;"><span>Potvrda Primitka</span> ${chk(d.docType === 'Potvrda Primitka')}</div>
+              </td>
+              <td style="width:45%; vertical-align:top;">
+                <table style="width:100%; border-collapse:collapse; font-size:8pt;">
+                  <tr>
+                    <td style="border:none; padding:2px;"><strong>FABER</strong> ${chk(hasBrand('FABER'))}</td>
+                    <td style="border:none; padding:2px;"><strong>Midea</strong> ${chk(hasBrand('Midea'))}</td>
+                    <td style="border:none; padding:2px;"><strong>Manitowoc</strong> ${chk(hasBrand('Manitowoc'))}</td>
+                  </tr>
+                  <tr>
+                    <td style="border:none; padding:2px;"><strong>Fim</strong> ${chk(hasBrand('Fim'))}</td>
+                    <td style="border:none; padding:2px;">Master Kitchen ${chk(hasBrand('Master Kitchen'))}</td>
+                    <td style="border:none; padding:2px;">${escapeHtml(d.brandOther1)} ${chk(!!d.brandOther1)}</td>
+                  </tr>
+                  <tr>
+                    <td style="border:none; padding:2px;"><strong>FRANKE</strong><br/><span style="font-size:6.5pt;">KITCHEN SYSTEMS</span> ${chk(hasBrand('FRANKE Kitchen Systems'))}</td>
+                    <td style="border:none; padding:2px;"><strong>smeg</strong> ${chk(hasBrand('smeg'))}</td>
+                    <td style="border:none; padding:2px;">${escapeHtml(d.brandOther2)} ${chk(!!d.brandOther2)}</td>
+                  </tr>
+                  <tr>
+                    <td style="border:none; padding:2px;"><strong>FRANKE</strong><br/><span style="font-size:6.5pt;">COFFEE SYSTEMS</span> ${chk(hasBrand('FRANKE Coffee Systems'))}</td>
+                    <td style="border:none; padding:2px;"><strong>KWC</strong> ${chk(hasBrand('KWC'))}</td>
+                    <td style="border:none; padding:2px;">&nbsp;</td>
+                  </tr>
+                </table>
+              </td>
+              <td style="width:31%; text-align:right; vertical-align:top; font-size:7.5pt; line-height:1.3;">
+                <div style="font-size:16pt; font-weight:900; letter-spacing:0.5px;">GEMMA<sup>BH</sup></div>
+                <strong>Gemma BH d.o.o.</strong><br/>
+                Džemala Bijedića 25c, BiH - 71000 Sarajevo<br/>
+                E-mail: support@gemma.ba<br/>
+                Tel.: 00387 33 407 935, 00387 33 407 936<br/>
+                Fax: 00387 33 407 939<br/>
+                Ž.R.: 154-923-20024808-53, Intesa Sanpaolo Banka<br/>
+                ID: 4201580930000, PDV: 201580930000
+              </td>
+            </tr>
+          </table>
+
+          <table class="p-table">
+            <tr>
+              <td style="width:24%;"><strong>Br.:</strong> ${escapeHtml(d.orderNumber)}</td>
+              <td style="width:24%;"><strong>Datum:</strong> ${formatDateHr(d.orderDate)}</td>
+              <td style="width:26%;"><strong>Početak rada:</strong> ${escapeHtml(d.startTime)} h</td>
+              <td style="width:26%;"><strong>Završetak rada:</strong> ${escapeHtml(d.endTime)} h</td>
+            </tr>
+            <tr>
+              <td colspan="4"><strong>Datum i vrijeme prijave kvara:</strong> ${formatDateTimeHr(d.reportDateTime)}</td>
+            </tr>
+            <tr>
+              <td colspan="4"><strong>Stranka / tvrtka:</strong> ${escapeHtml(d.customerName)}</td>
+            </tr>
+            <tr>
+              <td colspan="4"><strong>Adresa:</strong> ${escapeHtml(d.customerAddress)}</td>
+            </tr>
+            <tr>
+              <td colspan="4"><strong>Telefon / mobitel:</strong> ${escapeHtml(d.customerPhone)}</td>
+            </tr>
+            <tr>
+              <td colspan="4"><strong>Vrsta i model uređaja:</strong> ${escapeHtml(d.deviceModel)}</td>
+            </tr>
+            <tr>
+              <td colspan="4"><strong>Serijski broj / šifra uređaja:</strong> ${escapeHtml(d.serialNumber)}</td>
+            </tr>
+            <tr>
+              <td><strong>Jamstvo:</strong> &nbsp; Da ${chk(d.warranty === 'DA')} &nbsp; Ne ${chk(d.warranty === 'NE')}</td>
+              <td colspan="2"><strong>Br. i datum računa:</strong> ${escapeHtml(d.invoiceRef)}</td>
+              <td><strong>Prodajno mjesto:</strong> ${escapeHtml(d.pointOfSale)}</td>
+            </tr>
+            <tr>
+              <td colspan="4" style="height:44px; vertical-align:top;"><strong>Opis kvara:</strong><br/>${escapeHtml(d.faultDesc)}</td>
+            </tr>
+            <tr>
+              <td colspan="4" style="height:56px; vertical-align:top;"><strong>Izvršeni radovi:</strong><br/>${escapeHtml(d.workDone)}</td>
+            </tr>
+          </table>
+
+          <table class="p-table">
+            <thead>
+              <tr>
+                <th style="width:40%; text-align:left;">Utrošeni dijelovi / materijal / sredstva / ostalo</th>
+                <th style="width:18%;">Šifra / kataloški broj</th>
+                <th style="width:7%;">Kol.</th>
+                <th style="width:7%;">Jed.</th>
+                <th style="width:14%;">Jedinična cijena</th>
+                <th style="width:14%;">Ukupno</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${partsRowsHtml}
+              <tr>
+                <td>Dolazak: ${chk(d.services.arrivalCheck)}</td>
+                <td colspan="3">Prijevoz uređaja: ${chk(d.services.transportCheck)}</td>
+                <td class="p-right">${d.services.arrivalCheck ? (parseFloat(d.services.arrivalPrice)||0).toFixed(2) + ' KM' : 'KM'}</td>
+                <td class="p-right">${d.services.transportCheck ? (parseFloat(d.services.transportPrice)||0).toFixed(2) + ' KM' : 'KM'}</td>
+              </tr>
+              <tr>
+                <td>Rad kod stranke: ${chk(d.services.customerWorkCheck)}</td>
+                <td colspan="2">Rad u servisu: ${chk(d.services.serviceWorkCheck)}</td>
+                <td class="p-center">Sat ${srvHoursTxt}</td>
+                <td class="p-right">${d.services.customerWorkCheck ? (parseFloat(d.services.customerWorkPrice)||0).toFixed(2) + ' KM' : 'KM'}</td>
+                <td class="p-right">${d.services.serviceWorkCheck ? srvSum.toFixed(2) + ' KM' : 'KM'}</td>
+              </tr>
+              <tr>
+                <td colspan="5" class="p-bold">Ukupno (bez PDV-a):</td>
+                <td class="p-right p-bold">${d.totals.net.toFixed(2)} KM</td>
+              </tr>
+              <tr>
+                <td colspan="5" class="p-bold">PDV (17%):</td>
+                <td class="p-right p-bold">${d.totals.vat.toFixed(2)} KM</td>
+              </tr>
+              <tr>
+                <td colspan="5" class="p-bold" style="font-size:10pt;">UKUPNO:</td>
+                <td class="p-right p-bold" style="font-size:10pt;">${d.totals.gross.toFixed(2)} KM</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="p-table">
+            <tr>
+              <td colspan="2" style="height:34px; vertical-align:top;"><strong>Napomena:</strong> ${escapeHtml(d.notes)}</td>
+            </tr>
+            <tr>
+              <td colspan="2"><strong>Uređaj i prostor ostavljeni bez oštećenja:</strong> &nbsp;&nbsp; DA ${chk(d.undamaged === 'DA')} &nbsp;&nbsp; NE ${chk(d.undamaged === 'NE')}</td>
+            </tr>
+            <tr>
+              <td style="width:50%; vertical-align:top; height:86px;">
+                <div><strong>Ime i prezime servisera:</strong> ${escapeHtml(d.techName)}</div>
+                <div style="margin-top:4px; font-size:8pt;">Potpis servisera:</div>
+                ${d.techSig ? `<img src="${d.techSig}" class="p-sig-img" />` : '<div style="height:44px;"></div>'}
+                <div style="text-align:right; font-size:8pt;">M.P.</div>
+              </td>
+              <td style="width:50%; vertical-align:top; height:86px;">
+                <div><strong>Ime i prezime stranke:</strong> ${escapeHtml(d.custSignName)}</div>
+                <div style="margin-top:4px; font-size:8pt;">Potpis stranke:</div>
+                ${d.custSig ? `<img src="${d.custSig}" class="p-sig-img" />` : '<div style="height:44px;"></div>'}
+                <div style="text-align:right; font-size:8pt;">M.P.</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      setTimeout(() => window.print(), 120);
+    }
+
+    /* START */
+    checkAuth();
+  </script>
+</body>
+</html>
